@@ -184,11 +184,11 @@ pd.concat(tabs)[["rows", "rate", "ci_low", "ci_high"]]
 
 # %% [markdown]
 # * **Tenure:** churn rises from 24.0% under 12 months to a 33.6% peak at 12-17 months, then eases to 27.4% after three
-#   years. That is the end of a one-year contract, when switching becomes free.
+#   years. That timing fits one-year contracts ending, but the data has no contract dates to confirm it.
 # * **Handset age:** a steady climb from 22.9% (under 6 months) to 36.1% (24+ months). An upgrade offer is the obvious
 #   retention lever.
 # * **Usage change:** a fall of 50% or more means 40.2% churn, against 26.4% for stable usage. A blank history means 56.7%.
-# * **Retention-team callers:** 45.0% vs 28.2%. That is 1.6 times the base rate even after the team has spoken to them.
+# * **Retention-team callers:** 45.0% vs 28.2%. That is 1.6 times the base rate; the data cannot say whether the call helped.
 # * **Counter-intuitive:** care calls go with lower churn (31% with none, 25% with 2-5 a month), and the lowest churn is in
 #   the low credit class (22%), plausibly because low-credit customers sit on contracts or deposits that make leaving
 #   costly.
@@ -231,7 +231,8 @@ pairs
 # %% [markdown]
 # Thirteen pairs exceed 0.8. Handsets issued and handset models are near-duplicates (0.91). Dropped and dropped-or-blocked
 # calls overlap by construction (0.88). Received, outbound, peak and off-peak call counts form one block (0.80-0.87). The
-# 19 ETL fields carry perhaps half a dozen independent signals.
+# behavioural fields carry perhaps half a dozen independent signals. Twelve of the 13 pairs involve at least one field the
+# ETL model does not use.
 
 
 # %% [markdown]

@@ -97,7 +97,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "•  Hold-out AUC 0.67 vs 0.60 for logistic regression, in line with published results on this dataset.",
+                    "value": "•  Hold-out AUC 0.67 vs 0.60 for logistic regression; the best single field reaches AUC 0.57.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17px",

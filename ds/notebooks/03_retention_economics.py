@@ -22,11 +22,11 @@
 # *loses* $80K: even in the top decile by revenue at risk only 3.2% churn, so an offer must cost under about $9 to pay
 # back. The ranking advice survives the correction; the budget advice does not. Offering only where the prior-corrected
 # expected value is positive fixes the policy. With a $5 offer that is 15% of the base and nets $6.2K per 15,315
-# subscribers, and the backtest matches the model's own expectation ($6.5K), which validates the correction. The answer
+# subscribers, and the backtest matches the model's own expectation ($6.5K): a consistency check under the 2% assumption, not a validation of it. The answer
 # still rests on a save rate nobody has measured: across 2,000 Monte Carlo draws of save rate, churn rate, months kept and
 # margin, even the $5 offer to the top 10% loses money 38% of the time. **Recommendation:** keep the value ranking, cap
-# offers at single-digit dollars, use expected-value targeting, and run an 80/20 randomised hold-out on the top 10%
-# (about 10,700 subscribers per arm at 50/50 to detect a 20% save rate) before scaling anything.
+# offers at single-digit dollars, use expected-value targeting, and run a randomised hold-out on the top 10%
+# (about 10,700 per arm at 50/50, or 26,700 offered and 6,700 held out at 80/20, to detect a 20% save rate) before scaling anything.
 
 # %%
 import os, sys, warnings
@@ -141,7 +141,7 @@ print(pubt.to_string())
 sim.pivot(index="share", columns="ranking", values=["net", "roi"])
 
 # %% [markdown]
-# The report's numbers come from this backtest: **$234K net at the default 30% (ROI 204%), the best share at 60% ($276K),
+# The report's numbers come from this backtest: **$234K net at the default 30% (ROI 204%), the best share at 60% ($276K, picked ex post on the same hold-out),
 # and 55% more than ranking by risk ($151K)**. They are correct arithmetic on the hold-out, but they inherit its churn
 # mix. 28.8% of the hold-out churned, so every offer finds a would-be churner 29% of the time. On a real base churning
 # at about 2% a month, it finds one about 2-4% of the time even at the top of the list.
@@ -219,14 +219,14 @@ evt
 # %% [markdown]
 # Expected-value targeting picks the subscribers worth an offer at each price. At $5 it offers to 15% of the base (anyone
 # billing at least $19 a month with enough risk) and nets $6.2K on the reweighted hold-out, close to the $6.5K the model
-# expected. The agreement is the check that the prior correction works: probabilities rescaled to a 2% base predict the
+# expected. The agreement is a consistency check under the 2% assumption, not a validation of it: probabilities rescaled to a 2% base predict the
 # realised value of the decision. At $10 only 3.4% of subscribers are worth an offer ($1.9K); at the report's $25 default,
 # 0.2% ($0.4K). At $5 the EV rule also beats the best whole-decile policy (the top 10%, $5.8K), because it skips
 # low-revenue subscribers inside the top decile and picks up high-revenue ones outside it.
 #
 # ## 6. Sensitivity: which assumption decides the answer?
 #
-# The candidate policy for a real base is the top 10% by revenue at risk with a cheap offer ($5, e.g. a data or bill
+# The candidate policy for a real base (chosen ex post on this hold-out, so its value is optimistic) is the top 10% by revenue at risk with a cheap offer ($5, e.g. a data or bill
 # credit). Net value on the reweighted hold-out, moving one assumption at a time across a plausible range:
 
 # %%
@@ -269,7 +269,7 @@ torn
 #
 # 2,000 draws. Each resamples the hold-out subscribers (sampling noise) and draws every assumption: save rate
 # ~ Beta(4, 16) (mean 20%, 90% range 8%-35%), real churn ~ Uniform(1.5%, 2.5%), months kept ~ Uniform(6, 18) and margin
-# ~ Uniform(50%, 100%). The ranked list is fixed, as it would be in production. Two offer costs.
+# ~ Uniform(50%, 100%). The ranked list is fixed, as it would be in a live campaign. Two offer costs.
 
 # %%
 rng = np.random.default_rng(SEED)
@@ -337,7 +337,8 @@ power
 # %% [markdown]
 # At a 3.2% monthly churn in the list, a 20% save rate means 0.64 points less churn. Detecting it with 80% power takes about
 # 10,700 subscribers per arm at 50/50. A cheaper 80/20 design (fewer subscribers denied the offer) needs about 26,700
-# offered and 6,700 held out. A 10% save rate would need four times as many. For a carrier with a million subscribers, the
+# offered and 6,700 held out. A 10% save rate would need four times as many. These sizes use one month of churn; reading at 60 days roughly doubles the
+# churn rate without an offer and roughly halves the required sample. For a carrier with a million subscribers, the
 # top 10% is 100,000 a month, so the test reads out within one or two monthly cycles.
 
 

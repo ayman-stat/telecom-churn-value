@@ -71,7 +71,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "•  Simulator backtested on the 30% hold-out using actual churn outcomes.",
+                    "value": "•  Simulator backtested on the 30% hold-out (28.8% churn, over-sampled), so its dollar values are sample-scale.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17px",

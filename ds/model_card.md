@@ -21,11 +21,11 @@ notebooks.
 | | |
 |---|---|
 | **Intended use** | Rank subscribers each month for a retention offer, and size the offer budget with prior-corrected expected value. Not for credit, pricing or any decision about an individual without human review. |
-| **Owner** | Mohamed Ayman (CVM data science) |
+| **Owner** | Mohamed Ayman (independent project) |
 | **Data** | Cell2Cell (Teradata Center for CRM, Duke University; academic use, not redistributed): 51,047 anonymised subscribers of a US wireless carrier, one snapshot. Churners are over-sampled (28.8% vs an illustrative 2% monthly population assumption). All subscribers have at least 6 months of tenure. |
 | **Target** | Churned in the window after the usage, billing and care snapshot. |
-| **Features** | Production: 23 fields covering usage and revenue, usage change, network quality (dropped, blocked and unanswered calls), care and retention contacts, tenure, handset age, price and type, active lines and credit rating. Challenger: those plus 13 behavioural fields and 12 engineered ratios (usage change relative to own usage, overage share, revenue per minute, dropped calls per call, care calls per 100 calls). No age, marital status, occupation or household data. |
-| **Design** | The ETL's stratified random 70/30 split (seed 42): 35,732 training and 15,315 hold-out subscribers. With no dates in the data, out-of-time validation is impossible. Model choice uses 3-fold CV inside the training data; the hold-out is used once. |
+| **Features** | Report benchmark: 23 fields covering usage and revenue, usage change, network quality (dropped, blocked and unanswered calls), care and retention contacts, tenure, handset age, price and type, active lines and credit rating. Challenger: those plus 13 behavioural fields and 12 engineered ratios (usage change relative to own usage, overage share, revenue per minute, dropped calls per call, care calls per 100 calls). No age, marital status, occupation or household data. |
+| **Design** | The ETL's stratified random 70/30 split (seed 42): 35,732 training and 15,315 hold-out subscribers. With no dates in the data, out-of-time validation is impossible. Model choice uses 3-fold CV inside the training data. No model or hyperparameter was chosen on the hold-out; it is reused for diagnostics and for the economics backtest, so policy choices made there (best share, offer price, top-10% list) are optimistic. |
 | **Report benchmark** | `HistGradientBoostingClassifier` (400 iterations, learning rate 0.04, 31 leaves, 100 rows per leaf, L2 2.0; sklearn's automatic early stopping is active at this size). |
 
 ## Performance on the hold-out (15,315 subscribers, 28.8% churn)
@@ -35,7 +35,7 @@ notebooks.
 | Rule: handset age | 0.572 | 0.563 - 0.582 | 0.333 | 34.7% (1.20) | 34.5% |
 | Logistic, as published (blanks to 0) | 0.601 | 0.592 - 0.611 | 0.367 | 42.2% (1.47) | 38.6% |
 | Logistic pipeline (impute + flags + log + L2) | 0.621 | 0.611 - 0.630 | 0.393 | 46.4% (1.61) | 41.0% |
-| **Production champion (GBM)** | **0.672** | 0.664 - 0.681 | 0.452 | 53.9% (1.87) | 45.9% |
+| **Report benchmark (GBM)** | **0.672** | 0.664 - 0.681 | 0.452 | 53.9% (1.87) | 45.9% |
 | Tuned LightGBM challenger (48 inputs) | 0.682 | 0.674 - 0.692 | 0.468 | 56.0% (1.94) | 46.8% |
 
 Paired bootstrap on the same subscribers: challenger vs champion +0.010 (95% CI +0.006 to +0.014); champion vs logistic
@@ -45,7 +45,7 @@ model metric (`data/model_metrics.csv`) is reproduced exactly and asserted in no
 **Champion/challenger finding.** The tuned LightGBM is better and is recommended after one month of shadow scoring. The
 published numbers stay as the published report record until then. Linear models are not competitive on this data.
 
-**AUC in context.** An AUC around 0.67 is in line with what is usually reported for Cell2Cell. No single field separates
+**AUC in context.** An AUC around 0.67 reflects the data rather than the method. No single field separates
 churners (best single-feature AUC 0.57), and the learning curve adds only 0.007 over the last 40% of training rows.
 
 ## Calibration and the prior correction
@@ -81,8 +81,8 @@ recurring charge and a worse credit rating lower it. Leakage sensitivity: removi
 * **Use expected-value targeting** with prior-corrected probabilities. A $5 offer then goes to 15% of the base and nets
   $6.2K per 15,315 subscribers, against $6.5K expected.
 * **Measure the save rate first.** Across 2,000 Monte Carlo draws, a $5 offer to the top 10% still loses money 38% of the
-  time. An 80/20 randomised hold-out on the top 10% needs about 10,700 subscribers per arm (50/50) to detect a 20% save
-  rate.
+  time. On the top 10%, detecting a 20% save rate needs about 10,700 subscribers per arm at 50/50, or about 26,700
+  offered and 6,700 held out at 80/20.
 
 ## Limitations and ethics
 

@@ -1,6 +1,6 @@
 """Data loading and feature engineering for the telecom notebooks (imported by the notebooks and by tests/test_features.py).
 
-Mirrors etl/build_data.py, the production ETL behind the Power BI report: the same file, the same 19 numeric fields plus
+Mirrors etl/build_data.py, the ETL behind the Power BI report: the same file, the same 19 numeric fields plus
 four flags, the same stratified 70/30 split (seed 42) and the same gradient-boosting champion, so the notebooks reproduce
 its published metrics. On top of that: engineered ratios, a leakage-aware feature list, the prior correction for the
 over-sampled churn rate and the retention-economics backtest used by the report's simulator.

@@ -1,11 +1,11 @@
-/// Where the CSVs are read from: "GitHub" (public raw files, no setup) or "Local" (LocalDataFolder).
+/// Where the CSVs are read from. Use "Local": data/ is built by etl/build_data.py and is not published on GitHub, so the "GitHub" option finds no files.
 expression DataSource = "Local" meta [IsParameterQuery=true, List={"GitHub", "Local"}, DefaultValue="GitHub", Type="Text", IsParameterQueryRequired=true]
 	lineageTag: e7e8baca-c1b9-4124-80f3-f5fd7da358d8
 
 	annotation PBI_ResultType = Text
 
 /// Folder holding the CSVs when DataSource = "Local". Must end with a backslash.
-expression LocalDataFolder = "d:\03_Projects\pbi\powerbi-telecom-churn-value\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression LocalDataFolder = "C:\path\to\telecom-churn-value\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: e1a01777-b7b6-4efa-9751-35f2b5aee4e5
 
 	annotation PBI_ResultType = Text

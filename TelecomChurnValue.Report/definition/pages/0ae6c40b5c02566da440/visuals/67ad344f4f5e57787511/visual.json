@@ -273,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Handset age x tenure: where the upgrade offer pays'"
+                  "Value": "'Handset age x tenure: where churn concentrates'"
                 }
               }
             }
@@ -293,7 +293,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Churn rate  ·  darker = higher  ·  long-tenure customers on old handsets are the prime upgrade target'"
+                  "Value": "'Churn rate  ·  darker = higher  ·  long-tenure customers on old handsets churn most'"
                 }
               }
             }
@@ -319,7 +319,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Handset age x tenure: where the upgrade offer pays'"
+                  "Value": "'Handset age x tenure: where churn concentrates'"
                 }
               }
             }

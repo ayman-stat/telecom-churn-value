@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "An old handset raises churn by half; a retention call is a symptom, not a cure",
+                    "value": "Churn runs about 1.5x higher on old handsets; retention callers were already at risk",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "32px",

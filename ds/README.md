@@ -26,12 +26,12 @@ model and re-run the economics under an illustrative churn-rate assumption.
 |---|---|---|
 | Does the report benchmark reproduce? | Yes, exactly: AUC 0.6722 (train 0.7403), logistic 0.6011, top-decile churn 53.9% (lift 1.87), 45.9% of churners in the top 30% | Asserted against `data/model_metrics.csv` |
 | Is there a better model? | Tuned LightGBM on 48 inputs: AUC 0.682 (CI 0.674-0.692), +0.010 over the champion (CI +0.006 to +0.014), top-decile churn 56.0% | Paired bootstrap on the hold-out |
-| Is 0.67 a weak model? | It is the data: best single-feature AUC 0.57; four model families land at 0.60-0.68; more rows add little | Notebook 02 §10 |
+| Is 0.67 a weak model? | It is the data: best single-feature AUC 0.57; logistic and boosted-tree models land at 0.60-0.68; more rows add little | Notebook 02 §10 |
 | Are the probabilities usable? | On the sample's scale, yes. For an assumed 2% base rate, apply prior correction under label-shift assumptions: the top decile churns at about 5.6% a month, not 54% | Notebook 02 §5 |
 | Does the model lean on retention calls? | No: removing them costs 0.002 AUC | Leakage refit |
 | Rank by value or by risk? | By revenue at risk: 58.0% of churned revenue in the top 30%, vs 44.1% | Reproduced from the report |
 | Is the default campaign worth $234K? | On the over-sampled hold-out, yes (ROI 204%, best share 60%). On a 2% churn base it loses about $80K; offers must cost under about $9 even for the top decile | Population-weighted backtest |
-| What should the team do? | Cheap offers ($2.50-$5) to subscribers with positive expected value ($6.2K per 15K subscribers at $5, against $6.5K expected), after a randomised test of the save rate (about 10,700 per arm) | Notebook 03 §5-8 |
+| What should the team do? | Cheap offers ($2.50-$5) to subscribers with positive expected value ($6.2K per 15K subscribers at $5, against $6.5K expected), after a randomised test of the save rate (about 10,700 per arm at 50/50, or 26,700 offered and 6,700 held out at 80/20) | Notebook 03 §5-8 |
 
 ## Key figures
 
@@ -83,5 +83,9 @@ ds/
   figures/         the charts above
   reports/metrics.json   headline numbers written by the notebooks
   model_card.md
-tests/test_features.py   design matrix, engineered ratios, bands, split, prior correction, population weights, simulator
+tests/
+  test_features.py                 design matrix, engineered ratios, bands, split, prior correction, population weights, simulator
+  test_dskit.py                    shared evaluation, EDA and model-selection helpers
+  test_evaluation_edge_cases.py    budget, segment and forecast-metric edge cases
+  test_repository_integrity.py     metrics.json is strict JSON, notebook .py/.ipynb pairs, relative doc links resolve
 ```

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Defaults: top 30% offered a $25 deal, 20% of would-be churners saved, 12 months of revenue  ·  change any assumption above",
+                    "value": "Over-sampled hold-out (28.8% churn). At an illustrative 2% monthly churn the same $25 campaign loses about $80K (notebook 03)",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14px",

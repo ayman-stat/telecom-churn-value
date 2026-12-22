@@ -99,13 +99,23 @@ RETURN MAXX(TOPN(1, _t, [@n], DESC), 'Share Axis'[Share Axis])''', "0\"%\"", FR,
 ]
 
 
-def build(local=True):
+PLACEHOLDER_FOLDER = f"C:\\path\\to\\{REPO}\\data\\"
+# data/ is not published (the Cell2Cell licence forbids redistribution), so the GitHub option cannot load anything here.
+GITHUB_NOTE = ('/// Where the CSVs are read from: "GitHub" (public raw files, no setup) or "Local" (LocalDataFolder).',
+               '/// Where the CSVs are read from. Use "Local": data/ is built by etl/build_data.py and is not published on GitHub,'
+               ' so the "GitHub" option finds no files.')
+
+
+def build(real_path=False, github=False):
+    """Default: DataSource "Local" with a placeholder LocalDataFolder. --local writes this machine's data\\ path."""
     tables = TABLES + [measure_table("KPI", MEASURES, "All report measures, organised in display folders.")]
-    exprs = csv_expressions(REPO, os.path.join(ROOT, "data") + "\\", default="Local" if local else "GitHub")
+    folder = os.path.join(ROOT, "data") + "\\" if real_path else PLACEHOLDER_FOLDER
+    exprs = csv_expressions(REPO, folder, default="GitHub" if github else "Local")
+    exprs = [e.replace(*GITHUB_NOTE) for e in exprs]
     write_model(os.path.join(ROOT, f"{NAME}.SemanticModel"), NAME, tables, [], exprs,
                 desc="Telecom Churn & Subscriber Value: 51,047 subscribers of a US wireless carrier (Cell2Cell), churn model scores and a retention simulator.")
 
 
 if __name__ == "__main__":
-    build(local="--github" not in sys.argv)
+    build(real_path="--local" in sys.argv, github="--github" in sys.argv)
     print("model written")

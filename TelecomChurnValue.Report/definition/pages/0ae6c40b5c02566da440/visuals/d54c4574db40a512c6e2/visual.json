@@ -167,7 +167,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Higher-risk credit classes churn more'"
+                  "Value": "'Better-rated classes churn more; Low churns least (22%)'"
                 }
               }
             }

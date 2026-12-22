@@ -14,7 +14,7 @@
 # %% [markdown]
 # # 02 · Churn model: reproduce, challenge, calibrate to a real base
 #
-# **Summary.** The production model is reproduced exactly: hold-out AUC 0.6722 (train 0.7403), logistic 0.6011, top-decile churn 53.9%
+# **Summary.** The report benchmark model is reproduced exactly: hold-out AUC 0.6722 (train 0.7403), logistic 0.6011, top-decile churn 53.9%
 # (lift 1.87) and 45.9% of churners in the riskiest 30%. A tuned LightGBM on 48 inputs (the ETL's 23, plus 13 behavioural
 # fields and 12 engineered ratios, still no demographics) reaches **AUC 0.682 (95% CI 0.674-0.692), +0.010 over the
 # champion (paired CI +0.006 to +0.014)**, and lifts top-decile churn from 53.9% to 56.0%. Tree models beat a properly built
@@ -22,8 +22,8 @@
 # age, tenure and usage change drive the score, and SHAP and permutation importance agree (rank correlation 0.93). The
 # retention-call fields add almost nothing (removing them costs 0.002 AUC), so the model is not just re-finding customers
 # who already asked to leave. The score is calibrated on the sample's 28.8% scale. After a prior correction to a real
-# base, the riskiest decile churns at about 5.6% a month, not 54%. An AUC near 0.67 is in line with what is usually reported
-# for Cell2Cell and close to what these fields can support (the last 40% of training rows add 0.007): good enough to rank,
+# base, the riskiest decile churns at about 5.6% a month, not 54%. An AUC near 0.67 is close to
+# what these fields can support (the last 40% of training rows add 0.007): good enough to rank,
 # not to be sure. **Recommendation:** promote the challenger after a month of shadow scoring, and take the economics
 # (notebook 03) from prior-corrected probabilities.
 
@@ -56,7 +56,7 @@ threadpool_limits(4)                         # HistGradientBoosting would otherw
 T0 = time.perf_counter()
 
 # %% [markdown]
-# ## 1. Reproduce the production model
+# ## 1. Reproduce the report benchmark model
 #
 # The ETL splits the 51,047 subscribers 70/30 at random, stratified on churn (seed 42), trains a
 # `HistGradientBoostingClassifier` on 23 fields and compares it with a scaled logistic regression. The data is a
@@ -130,7 +130,7 @@ eng_auc.to_frame()
 # * **Rule**: handset age alone (the strongest single field).
 # * **ETL logistic**: as published (blanks to 0, scaling).
 # * **Logistic pipeline**: imputation + flags + signed log + scaling + L2, on the challenger features.
-# * **Champion**: the production gradient-boosting model on its 23 features.
+# * **Champion**: the report's benchmark gradient-boosting model on its 23 features.
 # * **Challenger**: LightGBM on the challenger features, tuned with Optuna (20 trials on the same folds).
 
 # %%
@@ -190,7 +190,7 @@ lift
 #   billing and network feeds the champion already reads, and none of them demographic.
 # * **The gain is modest.** In money terms (notebook 03), two points of top-decile churn are worth less than getting the
 #   offer price right. Promote through the normal gate: shadow-score one month, check segment AUC and calibration, then
-#   switch. The published numbers (0.6722) remain the production record until then.
+#   switch. The published numbers (0.6722) remain the report record until then.
 # * **Linear models are not competitive here** (0.60-0.62). Churn in this base follows non-linear shapes, such as the
 #   tenure effect that peaks at 12-17 months and then falls, and interactions between usage level and usage change. Trees
 #   capture these; an additive model on log scales does not. The published logistic also loses 0.02 AUC to zero-filled
@@ -385,10 +385,10 @@ lc
 # ## 10. What an AUC of about 0.67 means for targeting
 #
 # * **0.67 is the data, not the method.** No single field separates churners (best single-feature AUC 0.57, notebook 01).
-#   Four model families with different preprocessing land between 0.60 and 0.68, and the learning curve says more rows of the
-#   same fields would add little. This is in line with what is usually reported for this dataset.
-# * **What it means for targeting.** The top decile churns at 1.9x the base rate. On a real base that is about 5.6% a month
-#   instead of 2%, so about nineteen of every twenty subscribers offered a deal would have stayed anyway. Offers must be
+#   Two model families (logistic and boosted trees) in four specifications land between 0.60 and 0.68, and the learning curve says more rows of the
+#   same fields would add little.
+# * **What it means for targeting.** The top decile churns at 1.9x the sample's base rate. On a real base that is about 5.6% a month
+#   instead of 2% (2.8x on that scale), so about seventeen of every eighteen subscribers offered a deal would have stayed anyway. Offers must be
 #   cheap, or sized to each subscriber's expected value, and the business case rests on the save rate (notebook 03).
 # * **What it does not mean.** The model is useful. The riskiest 30% hold 46% of churners, and ranked by revenue at risk the
 #   top 30% hold 58% of churned revenue. A ranking this good, combined with a measured save rate and a cheap offer, is a

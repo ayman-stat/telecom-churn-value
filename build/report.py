@@ -62,7 +62,7 @@ def build():
 
     # ------------------------------------------------------------------ 1 Subscriber base
     p = r.page("base", "Subscriber base", bg=S.page)
-    chrome(p, TITLE, "Churn peaks at 12-17 months, when contracts end, and on handsets 18+ months old", "51,047 subscribers, ARPU $58.83  ·  churners are over-represented in this modelling sample, so read rates as relative risk", f"1 / {NP}", SRC)
+    chrome(p, TITLE, "Churn peaks at 12-17 months in service and on handsets 18+ months old", "51,047 subscribers, ARPU $58.83  ·  churners are over-represented in this modelling sample, so read rates as relative risk", f"1 / {NP}", SRC)
     kpi_band(p, "kpi", [(K("Subscribers"), "Subscribers"), (K("ARPU"), "ARPU, monthly"), (K("Minutes per Subscriber"), "Minutes per subscriber"),
                         (K("Churn Rate"), "Churn rate (sample)"), (K("Revenue at Risk"), "Monthly revenue at risk"), (K("Avg Tenure"), "Average tenure, months")])
     churn_bar(p, "ten", x0, by, w3, th, "TenureBand", "Tenure", "Churn by tenure", "Share of each tenure band that churned", order="TenureBandOrder")
@@ -78,17 +78,17 @@ def build():
 
     # ------------------------------------------------------------------ 2 Network & care experience
     p = r.page("experience", "Network & care", bg=S.page)
-    chrome(p, TITLE, "An old handset raises churn by half; a retention call is a symptom, not a cure", "Handset 18+ months: 34% churn vs 23% under 6 months  ·  heavy network and care users churn less: those counts track usage, not pain", f"2 / {NP}", SRC)
+    chrome(p, TITLE, "Churn runs about 1.5x higher on old handsets; retention callers were already at risk", "Handset 18+ months: 34% churn vs 23% under 6 months  ·  heavy network and care users churn less: those counts track usage, not pain", f"2 / {NP}", SRC)
     kpi_band(p, "kpi", [(K("Avg Dropped Blocked"), "Dropped or blocked calls / month"), (K("Avg Care Calls"), "Care calls / month"),
                         (K("Churn Heavy Care"), "Churn, 5+ care calls"), (K("Churn Old Handset"), "Churn, handset 18+ months"),
                         (K("Churn New Handset"), "Churn, handset under 6 months"), (K("Churn Retention Callers"), "Churn, called retention")])
     churn_bar(p, "drop", x0, by, w3, th, "DropBand", "Dropped or blocked calls", "Churn by dropped and blocked calls", "Calls per month", order="DropBandOrder")
     churn_bar(p, "care", x0 + w3 + GUT, by, w3, th, "CareBand", "Care calls", "Churn by customer-care contact", "Calls to customer care per month", order="CareBandOrder")
-    churn_bar(p, "credit", x0 + 2 * (w3 + GUT), by, cw - 2 * (w3 + GUT), th, "CreditClass", "Credit rating", "Churn by credit rating", "Higher-risk credit classes churn more",
+    churn_bar(p, "credit", x0 + 2 * (w3 + GUT), by, cw - 2 * (w3 + GUT), th, "CreditClass", "Credit rating", "Churn by credit rating", "Better-rated classes churn more; Low churns least (22%)",
               horizontal=True)
     mw = 1150
     matrix(p, "heat", x0, by + th + GUT, mw, bh - th - GUT, [(C(SUBS, "HandsetAgeBand"), "Handset age")], [(K("Churn Rate"), "Churn rate")],
-           "Handset age x tenure: where the upgrade offer pays", "Churn rate  ·  darker = higher  ·  long-tenure customers on old handsets are the prime upgrade target",
+           "Handset age x tenure: where churn concentrates", "Churn rate  ·  darker = higher  ·  long-tenure customers on old handsets churn most",
            columns=[(C(SUBS, "TenureBand"), "Tenure")], gradients=[(K("Churn Rate"), S.panel, S.primary)], font=11,
            filters=[D.in_filter(SUBS, "HandsetAgeBand", VALID["HandsetAgeBand"], "heat-h"), D.in_filter(SUBS, "TenureBand", VALID["TenureBand"], "heat-t")])
     churn_bar(p, "ret", x0 + mw + GUT, by + th + GUT, cw - mw - GUT, bh - th - GUT, "RetentionContact", "Retention contact", "Retention-team callers",
@@ -132,7 +132,7 @@ def build():
 
     # ------------------------------------------------------------------ 4 Retention economics (what-if)
     p = r.page("economics", "Retention economics", bg=S.page)
-    chrome(p, TITLE, "Value-ranked offers return $234K net, 55% more than ranking by churn risk", "Defaults: top 30% offered a $25 deal, 20% of would-be churners saved, 12 months of revenue  ·  change any assumption above", f"4 / {NP}", SRC)
+    chrome(p, TITLE, "Value ranking nets 55% more than risk ranking; $234K is sample-scale only", "Over-sampled hold-out (28.8% churn). At an illustrative 2% monthly churn the same $25 campaign loses about $80K (notebook 03)", f"4 / {NP}", SRC)
     kpi_band(p, "kpi", [(K("Targeted"), "Subscribers offered"), (K("Churners Reached"), "Would-be churners reached"), (K("Saves"), "Saves"),
                         (K("Revenue Retained"), "Revenue retained, 12 months"), (K("Offer Spend"), "Offer spend"), (K("Net Value"), "Net value")])
     D.panel(p, "ctrl", x0, by, cw, 92)
@@ -167,9 +167,9 @@ def build():
                                 "Who should get a retention offer, and how many offers pay back?"]),
         ("Data & ML", ["Cell2Cell: 51,047 subscribers, 58 fields; churners are over-represented (modelling sample), so rates are relative.",
                        "Gradient boosting on usage, network, care, handset, tenure, plan and credit; no age, marital status or occupation.",
-                       "Hold-out AUC 0.67 vs 0.60 for logistic regression, in line with published results on this dataset."]),
+                       "Hold-out AUC 0.67 vs 0.60 for logistic regression; the best single field reaches AUC 0.57."]),
         ("Model & DAX", ["One subscriber fact with banded attributes; what-if tables for share targeted, offer cost, save rate and ranking.",
-                         "Simulator backtested on the 30% hold-out using actual churn outcomes.",
+                         "Simulator backtested on the 30% hold-out (28.8% churn, over-sampled), so its dollar values are sample-scale.",
                          "Retention-team contact shown as association only: no randomised retention test exists in the data."]),
     ], [("ARPU", "average monthly revenue per subscriber."), ("Revenue at risk", "churn probability x monthly revenue."),
         ("Lift", "churn rate in a decile / churn rate of the base."), ("Save rate", "share of would-be churners an offer keeps (assumption)."),
