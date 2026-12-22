@@ -2,7 +2,7 @@
 
 **Churn prediction and retention economics** · Telecom / Customer Intelligence
 
-[![ci](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-telecom-churn-value/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Case study](https://mohamedaymanstat.vercel.app/case-studies/telecom-churn-subscriber-value) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
+[![ci](https://github.com/ayman-stat/telecom-churn-value/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/telecom-churn-value/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Case study](https://mohamedaymanstat.vercel.app/case-studies/telecom-churn-subscriber-value) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
 **Business question:** Which subscribers should get a retention offer, and at what offer cost does the campaign still pay?
 
@@ -114,11 +114,11 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 
 ## Related case studies
 
-- [Olist Marketplace Performance](https://github.com/ayman-stat/powerbi-olist-marketplace): E-commerce / marketplace
-- [Retail Bank Campaign Strategy](https://github.com/ayman-stat/powerbi-bank-campaign-strategy): Banking / direct marketing
-- [CVM Command Centre: retention, churn and offer experiments](https://github.com/ayman-stat/powerbi-cvm-experiments): CVM / retention / experimentation
-- [Retail Network Performance](https://github.com/ayman-stat/powerbi-retail-network): Retail / store operations
-- [Card Portfolio & Risk](https://github.com/ayman-stat/powerbi-card-portfolio-risk): Payments / cards / credit risk
+- [Olist Marketplace Performance](https://github.com/ayman-stat/olist-marketplace): E-commerce / marketplace
+- [Retail Bank Campaign Strategy](https://github.com/ayman-stat/bank-campaign-strategy): Banking / direct marketing
+- [CVM Command Centre: retention, churn and offer experiments](https://github.com/ayman-stat/cvm-experiments): CVM / retention / experimentation
+- [Retail Network Performance](https://github.com/ayman-stat/retail-network): Retail / store operations
+- [Card Portfolio & Risk](https://github.com/ayman-stat/card-portfolio-risk): Payments / cards / credit risk
 
 ---
 ## Work with me

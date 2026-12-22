@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "toolkit"))  # vendor
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "_tools"))  # master copy, when present
 from pbip import col, meas, m_table, calc_table, measure_table, write_model, csv_expressions  # noqa: E402
 
-REPO = "powerbi-telecom-churn-value"
+REPO = "telecom-churn-value"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 NAME = "TelecomChurnValue"
 SUB = "'Subscriber'"
